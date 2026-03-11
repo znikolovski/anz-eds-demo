@@ -1,0 +1,39 @@
+{
+  "variantName": "hero-banner",
+  "baseBlock": "hero",
+  "version": "1.0.0",
+  "created": "2026-03-11T04:38:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.anz.com.au/personal",
+    "originPage": "ANZ personal banking homepage",
+    "blockPosition": "top"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "spacious",
+    "purpose": "hero-banner",
+    "imagePattern": "large"
+  },
+  "contentPattern": {
+    "structure": "heading + body + CTA",
+    "buttonCount": 1,
+    "imageCount": 1
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "homepage hero banners",
+      "landing page hero sections",
+      "full-width promotional banners with background images"
+    ],
+    "notSuitableFor": [
+      "text-only hero sections",
+      "hero sections without background images",
+      "compact hero banners"
+    ]
+  },
+  "usage": {
+    "pagesUsing": ["/personal"],
+    "reuseCount": 1,
+    "lastUsed": "2026-03-11T04:38:00.000Z"
+  }
+}

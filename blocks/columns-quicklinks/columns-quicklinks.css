@@ -1,0 +1,33 @@
+.columns-quicklinks > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.columns-quicklinks img {
+  width: 100%;
+}
+
+.columns-quicklinks > div > div {
+  order: 1;
+}
+
+.columns-quicklinks > div > .columns-quicklinks-img-col {
+  order: 0;
+}
+
+.columns-quicklinks > div > .columns-quicklinks-img-col img {
+  display: block;
+}
+
+@media (width >= 900px) {
+  .columns-quicklinks > div {
+    align-items: center;
+    flex-direction: unset;
+    gap: 24px;
+  }
+
+  .columns-quicklinks > div > div {
+    flex: 1;
+    order: unset;
+  }
+}

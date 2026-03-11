@@ -1,0 +1,39 @@
+{
+  "variantName": "columns-promo",
+  "baseBlock": "columns",
+  "version": "1.0.0",
+  "created": "2026-03-11T04:38:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.anz.com.au/personal",
+    "originPage": "ANZ personal banking homepage",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "spacious",
+    "purpose": "promo",
+    "imagePattern": "large"
+  },
+  "contentPattern": {
+    "structure": "image + pill + heading + body + links + CTA",
+    "buttonCount": 1,
+    "imageCount": 1
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "promotional sections with image and text",
+      "feature sections with pill label and CTA",
+      "8:4 layout sections with image left and content right"
+    ],
+    "notSuitableFor": [
+      "equal-width multi-column layouts",
+      "card grid layouts",
+      "hero sections"
+    ]
+  },
+  "usage": {
+    "pagesUsing": ["/personal"],
+    "reuseCount": 2,
+    "lastUsed": "2026-03-11T04:38:00.000Z"
+  }
+}

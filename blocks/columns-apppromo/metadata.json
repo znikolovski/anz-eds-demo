@@ -1,0 +1,39 @@
+{
+  "variantName": "columns-apppromo",
+  "baseBlock": "columns",
+  "version": "1.0.0",
+  "created": "2026-03-11T04:38:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.anz.com.au/personal",
+    "originPage": "ANZ personal banking homepage",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "spacious",
+    "purpose": "app-promo",
+    "imagePattern": "device"
+  },
+  "contentPattern": {
+    "structure": "pill + heading + subheading + body + bullets + link + device image",
+    "buttonCount": 1,
+    "imageCount": 1
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "app promotion sections",
+      "3-column product feature sections",
+      "sections with device screenshots"
+    ],
+    "notSuitableFor": [
+      "simple two-column layouts",
+      "card grids",
+      "hero sections"
+    ]
+  },
+  "usage": {
+    "pagesUsing": ["/personal"],
+    "reuseCount": 1,
+    "lastUsed": "2026-03-11T04:38:00.000Z"
+  }
+}

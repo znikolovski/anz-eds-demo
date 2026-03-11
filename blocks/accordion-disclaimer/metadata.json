@@ -1,0 +1,39 @@
+{
+  "variantName": "accordion-disclaimer",
+  "baseBlock": "accordion",
+  "version": "1.0.0",
+  "created": "2026-03-11T04:38:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.anz.com.au/personal",
+    "originPage": "ANZ personal banking homepage",
+    "blockPosition": "bottom"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "compact",
+    "purpose": "disclaimer",
+    "imagePattern": "noimg"
+  },
+  "contentPattern": {
+    "structure": "heading + expandable body text",
+    "buttonCount": 0,
+    "imageCount": 0
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "legal disclaimer sections",
+      "important information sections",
+      "terms and conditions accordions"
+    ],
+    "notSuitableFor": [
+      "FAQ sections with multiple items",
+      "product feature accordions",
+      "interactive content sections"
+    ]
+  },
+  "usage": {
+    "pagesUsing": ["/personal"],
+    "reuseCount": 1,
+    "lastUsed": "2026-03-11T04:38:00.000Z"
+  }
+}

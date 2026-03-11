@@ -1,0 +1,39 @@
+{
+  "variantName": "columns-feature",
+  "baseBlock": "columns",
+  "version": "1.0.0",
+  "created": "2026-03-11T04:38:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.anz.com.au/personal",
+    "originPage": "ANZ personal banking homepage",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "spacious",
+    "purpose": "feature-links",
+    "imagePattern": "large"
+  },
+  "contentPattern": {
+    "structure": "heading + intro + links + image",
+    "buttonCount": 0,
+    "imageCount": 1
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "feature highlight sections with links",
+      "resource directory with image",
+      "content sections with heading, text, and image"
+    ],
+    "notSuitableFor": [
+      "compact link lists",
+      "card grid layouts",
+      "hero banner sections"
+    ]
+  },
+  "usage": {
+    "pagesUsing": ["/personal"],
+    "reuseCount": 1,
+    "lastUsed": "2026-03-11T04:38:00.000Z"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.anz.com.au/personal",
+  "path": "personal",
+  "timestamp": "2026-03-11T05:04:36.043Z",
+  "title": "ANZ Personal – Bank accounts, home loans, credit cards & more | ANZ",
+  "template": "homepage",
+  "blocks": [
+    "hero-banner",
+    "columns-quicklinks",
+    "columns-feature",
+    "columns-promo",
+    "columns-promo",
+    "cards-tiles",
+    "cards-tiles",
+    "columns-apppromo",
+    "accordion-disclaimer"
+  ]
+}

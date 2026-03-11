@@ -1,0 +1,39 @@
+{
+  "variantName": "cards-tiles",
+  "baseBlock": "cards",
+  "version": "1.0.0",
+  "created": "2026-03-11T04:38:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.anz.com.au/personal",
+    "originPage": "ANZ personal banking homepage",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "compact",
+    "purpose": "tools-grid",
+    "imagePattern": "icon"
+  },
+  "contentPattern": {
+    "structure": "icon + label link tiles in 3x2 grid",
+    "buttonCount": 0,
+    "imageCount": 6
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "calculator and tool link grids",
+      "icon-based tile navigation",
+      "service/feature quick-access grids"
+    ],
+    "notSuitableFor": [
+      "image-heavy card grids",
+      "detailed product cards with descriptions",
+      "single column content layouts"
+    ]
+  },
+  "usage": {
+    "pagesUsing": ["/personal"],
+    "reuseCount": 1,
+    "lastUsed": "2026-03-11T04:38:00.000Z"
+  }
+}
