@@ -149,6 +149,10 @@ var CustomImportScript = (() => {
   function parse5(element, { document }) {
     const heading = element.querySelector(".container__items.container__main h2, .container__items.container__main h3");
     const tiles = Array.from(element.querySelectorAll("li.inpage-nav__link"));
+    if (tiles.length === 0) {
+      element.remove();
+      return;
+    }
     const cells = [];
     tiles.forEach((tile) => {
       const link = tile.querySelector("a");
@@ -255,8 +259,45 @@ var CustomImportScript = (() => {
   function transform(hookName, element, payload) {
     if (hookName === TransformHook.beforeTransform) {
       WebImporter.DOMUtils.remove(element, [".overlay"]);
+      WebImporter.DOMUtils.remove(element, [
+        ".navigation",
+        ".primary__nav",
+        ".secondary__nav",
+        ".site-search__input",
+        ".log_skip",
+        ".main_skip",
+        ".back-to-top",
+        ".extra"
+      ]);
+      element.querySelectorAll("button.access-mobile-close").forEach((btn) => btn.remove());
+      element.querySelectorAll("p").forEach((p) => {
+        const text = p.textContent.trim();
+        if (text.startsWith("End of mobile menu") || text.includes("Find ANZ")) {
+          p.remove();
+        }
+        if (text === "" && !p.querySelector("img, picture, video, svg")) {
+          p.remove();
+        }
+      });
+      element.querySelectorAll(".text.parbase").forEach((div) => {
+        const img = div.querySelector("img");
+        if (!img) return;
+        const alt = (img.getAttribute("alt") || "").trim();
+        const pText = div.textContent.replace(/[\s\u00a0]+/g, "").trim();
+        if (alt === "" && pText === "") {
+          div.remove();
+        }
+      });
+      WebImporter.DOMUtils.remove(element, [".backtotop__link"]);
       element.querySelectorAll(".end").forEach((el) => el.remove());
       element.querySelectorAll(".match-height--separator").forEach((el) => el.remove());
+      element.querySelectorAll("img").forEach((img) => {
+        const src = img.getAttribute("src") || "";
+        if (src.includes("no-padding-horizontal-line") || src.includes("/Line.png")) {
+          const parent = img.closest("p") || img.parentElement;
+          if (parent) parent.remove();
+        }
+      });
     }
     if (hookName === TransformHook.afterTransform) {
       WebImporter.DOMUtils.remove(element, [
@@ -268,24 +309,53 @@ var CustomImportScript = (() => {
         "script",
         "style"
       ]);
+      element.querySelectorAll('a[href="#"]').forEach((a) => {
+        if (!a.textContent.trim()) {
+          const parent = a.closest("p");
+          if (parent) parent.remove();
+          else a.remove();
+        }
+      });
+      element.querySelectorAll('a[href="#skiptocontent"]').forEach((a) => {
+        const parent = a.closest("p");
+        if (parent) parent.remove();
+        else a.remove();
+      });
     }
   }
 
   // tools/importer/transformers/anz-sections.js
   var TransformHook2 = { beforeTransform: "beforeTransform", afterTransform: "afterTransform" };
   function transform2(hookName, element, payload) {
-    if (hookName === TransformHook2.afterTransform) {
+    if (hookName === TransformHook2.beforeTransform) {
       const { document } = payload;
       const sections = payload.template && payload.template.sections;
       if (!sections || sections.length < 2) return;
       const reversedSections = [...sections].reverse();
       reversedSections.forEach((section, reverseIndex) => {
         const originalIndex = sections.length - 1 - reverseIndex;
+        if (section.selector === "head") return;
         const selectors = Array.isArray(section.selector) ? section.selector : [section.selector];
         let sectionEl = null;
-        for (const sel of selectors) {
-          sectionEl = element.querySelector(sel);
-          if (sectionEl) break;
+        if (typeof section.occurrence === "number") {
+          for (const sel of selectors) {
+            try {
+              const matches = element.querySelectorAll(sel);
+              if (matches.length > section.occurrence) {
+                sectionEl = matches[section.occurrence];
+              }
+            } catch (e) {
+            }
+            if (sectionEl) break;
+          }
+        } else {
+          for (const sel of selectors) {
+            try {
+              sectionEl = element.querySelector(sel);
+            } catch (e) {
+            }
+            if (sectionEl) break;
+          }
         }
         if (!sectionEl) return;
         if (section.style) {
@@ -408,7 +478,8 @@ var CustomImportScript = (() => {
       {
         id: "section-9-need-help",
         name: "Need Help",
-        selector: [".container--eightfour:nth-of-type(2)", ".container--eightfour:last-of-type"],
+        selector: ".container--eightfour",
+        occurrence: 1,
         style: null,
         blocks: ["columns-promo"],
         defaultContent: []

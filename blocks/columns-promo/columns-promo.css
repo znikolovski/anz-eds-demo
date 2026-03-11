@@ -1,33 +1,148 @@
+/*
+ * Columns Promo Block
+ * 8:4 layout with image left, content panel right
+ * Used for "Cost of Living Support" and "Need Help" sections
+ * Design: ANZ Homepage Figma
+ */
+
+/* Full-bleed container */
+.columns-promo-container {
+  max-width: unset;
+}
+
+.columns-promo-container .columns-promo-wrapper {
+  max-width: unset;
+  padding: 0;
+}
+
 .columns-promo > div {
   display: flex;
   flex-direction: column;
 }
 
-.columns-promo img {
-  width: 100%;
+/* Image column (first child) */
+.columns-promo > div > div:first-child {
+  min-height: 250px;
+  background-color: var(--color-bg-light-grey);
+  overflow: hidden;
 }
 
-.columns-promo > div > div {
-  order: 1;
+.columns-promo > div > div:first-child picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.columns-promo > div > div:first-child img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .columns-promo > div > .columns-promo-img-col {
-  order: 0;
+  order: -1;
 }
 
-.columns-promo > div > .columns-promo-img-col img {
-  display: block;
+/* Content column (last child) */
+.columns-promo > div > div:last-child {
+  padding: 32px 24px;
+}
+
+/* Pill badge - first paragraph in content column */
+.columns-promo > div > div:last-child > p:first-child {
+  display: inline-block;
+  background-color: var(--color-anz-blue-dark);
+  color: #fff;
+  padding: 4px 16px;
+  border-radius: 20px;
+  font-size: var(--body-font-size-xs);
+  font-weight: 700;
+  line-height: 1.4;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+/* Heading */
+.columns-promo > div > div:last-child h2 {
+  margin-top: 8px;
+  margin-bottom: 12px;
+  font-size: var(--heading-font-size-xl);
+}
+
+/* Body text */
+.columns-promo > div > div:last-child p {
+  font-size: var(--body-font-size-m);
+  line-height: 1.47;
+  color: var(--text-color);
+}
+
+/* Links - reset button styling from EDS */
+.columns-promo > div > div:last-child a:any-link,
+.columns-promo > div > div:last-child a.button:any-link {
+  color: var(--link-color);
+  text-decoration: none;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  display: inline;
+  font-weight: 400;
+  white-space: normal;
+  text-align: left;
+}
+
+.columns-promo > div > div:last-child a:hover {
+  color: var(--link-hover-color);
+  text-decoration: underline;
+}
+
+/* Arrow indicator for content links */
+.columns-promo > div > div:last-child p:not(:first-child) a::after {
+  content: ' \203A';
+  font-weight: 700;
+}
+
+/* Last link styled as secondary button */
+.columns-promo > div > div:last-child > p:last-child > a:only-child {
+  display: inline-block;
+  border: 2px solid var(--color-anz-blue);
+  color: var(--color-anz-blue);
+  padding: 10px 30px;
+  border-radius: 3px;
+  font-weight: 700;
+  text-decoration: none;
+  margin-top: 8px;
+}
+
+.columns-promo > div > div:last-child > p:last-child > a:only-child:hover {
+  background-color: var(--color-anz-blue);
+  color: #fff;
+  text-decoration: none;
+}
+
+.columns-promo > div > div:last-child > p:last-child > a:only-child::after {
+  content: none;
 }
 
 @media (width >= 900px) {
   .columns-promo > div {
-    align-items: center;
-    flex-direction: unset;
-    gap: 24px;
+    flex-direction: row;
+    align-items: stretch;
+    min-height: 480px;
   }
 
-  .columns-promo > div > div {
-    flex: 1;
-    order: unset;
+  .columns-promo > div > div:first-child {
+    flex: 0 0 55%;
+    min-height: unset;
+  }
+
+  .columns-promo > div > div:last-child {
+    flex: 0 0 45%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 48px;
   }
 }

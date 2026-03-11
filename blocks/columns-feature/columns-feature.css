@@ -1,33 +1,72 @@
+/*
+ * Columns Feature Block
+ * "Your Money Matters" - content with link list
+ * Design: ANZ Homepage Figma - Your Money Matters section
+ */
+
 .columns-feature > div {
   display: flex;
   flex-direction: column;
 }
 
-.columns-feature img {
-  width: 100%;
-}
-
 .columns-feature > div > div {
-  order: 1;
+  flex: 1;
 }
 
+.columns-feature > div > div > p:first-child {
+  font-size: var(--body-font-size-m);
+  line-height: 1.47;
+  color: var(--text-color);
+  margin-bottom: 16px;
+}
+
+.columns-feature > div > div p {
+  margin: 4px 0;
+  line-height: 1.8;
+}
+
+.columns-feature > div > div a:any-link,
+.columns-feature > div > div a.button:any-link {
+  color: var(--link-color);
+  font-size: var(--body-font-size-m);
+  text-decoration: none;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  display: inline;
+  font-weight: 400;
+  white-space: normal;
+  text-align: left;
+}
+
+.columns-feature > div > div a:hover {
+  color: var(--link-hover-color);
+  text-decoration: underline;
+}
+
+/* Arrow indicator after links */
+.columns-feature > div > div p:not(:first-child) a::after {
+  content: ' \203A';
+  font-weight: 700;
+}
+
+/* Image column */
 .columns-feature > div > .columns-feature-img-col {
-  order: 0;
+  order: -1;
 }
 
 .columns-feature > div > .columns-feature-img-col img {
   display: block;
+  width: 100%;
+  border-radius: 3px;
 }
 
 @media (width >= 900px) {
   .columns-feature > div {
-    align-items: center;
-    flex-direction: unset;
-    gap: 24px;
-  }
-
-  .columns-feature > div > div {
-    flex: 1;
-    order: unset;
+    flex-direction: row;
+    gap: 48px;
+    align-items: flex-start;
   }
 }

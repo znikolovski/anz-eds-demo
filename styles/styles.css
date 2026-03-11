@@ -1,75 +1,50 @@
 /*
- * Copyright 2020 Adobe. All rights reserved.
- * This file is licensed to you under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License. You may obtain a copy
- * of the License at http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software distributed under
- * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR REPRESENTATIONS
- * OF ANY KIND, either express or implied. See the License for the specific language
- * governing permissions and limitations under the License.
+ * ANZ Homepage - Global Styles
+ * Design tokens extracted from Figma
  */
 
 :root {
-  /* colors */
-  --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
+  /* ANZ brand colors */
+  --color-anz-blue: #0072ac;
+  --color-anz-blue-dark: #004165;
+  --color-anz-blue-hover: #007dba;
+  --color-text-dark: #494949;
+  --color-text-secondary: #666;
+  --color-text-muted: #737373;
+  --color-border: #ccc;
+  --color-bg-grey: #efefef;
+  --color-bg-light-blue: #eef2f6;
+  --color-bg-light-grey: #f7f7f7;
+
+  /* semantic color tokens */
+  --background-color: #fff;
+  --light-color: #f7f7f7;
+  --dark-color: #004165;
+  --text-color: #494949;
+  --link-color: #0072ac;
+  --link-hover-color: #007dba;
 
   /* fonts */
-  --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
+  --body-font-family: arial, sans-serif;
+  --heading-font-family: arial, sans-serif;
 
   /* body sizes */
-  --body-font-size-m: 22px;
-  --body-font-size-s: 19px;
-  --body-font-size-xs: 17px;
+  --body-font-size-m: 15px;
+  --body-font-size-s: 14px;
+  --body-font-size-xs: 13px;
 
   /* heading sizes */
-  --heading-font-size-xxl: 55px;
-  --heading-font-size-xl: 44px;
-  --heading-font-size-l: 34px;
-  --heading-font-size-m: 27px;
-  --heading-font-size-s: 24px;
-  --heading-font-size-xs: 22px;
+  --heading-font-size-xxl: 36px;
+  --heading-font-size-xl: 27px;
+  --heading-font-size-l: 22px;
+  --heading-font-size-m: 19px;
+  --heading-font-size-s: 16px;
+  --heading-font-size-xs: 15px;
 
   /* nav heights */
   --nav-height: 64px;
   --breadcrumbs-height: 34px;
   --header-height: var(--nav-height);
-}
-
-/* fallback fonts */
-@font-face {
-  font-family: roboto-condensed-fallback;
-  size-adjust: 88.82%;
-  src: local('Arial');
-}
-
-@font-face {
-  font-family: roboto-fallback;
-  size-adjust: 99.529%;
-  src: local('Arial');
-}
-
-@media (width >= 900px) {
-  :root {
-    /* body sizes */
-    --body-font-size-m: 18px;
-    --body-font-size-s: 16px;
-    --body-font-size-xs: 14px;
-
-    /* heading sizes */
-    --heading-font-size-xxl: 45px;
-    --heading-font-size-xl: 36px;
-    --heading-font-size-l: 28px;
-    --heading-font-size-m: 22px;
-    --heading-font-size-s: 20px;
-    --heading-font-size-xs: 18px;
-  }
 }
 
 body {
@@ -79,7 +54,7 @@ body {
   color: var(--text-color);
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-m);
-  line-height: 1.6;
+  line-height: 1.47;
 }
 
 body.appear {
@@ -100,12 +75,6 @@ footer .footer[data-block-status="loaded"] {
   visibility: visible;
 }
 
-@media (width >= 900px) {
-  body[data-breadcrumbs] {
-    --header-height: calc(var(--nav-height) + var(--breadcrumbs-height));
-  }
-}
-
 h1,
 h2,
 h3,
@@ -115,9 +84,10 @@ h6 {
   margin-top: 0.8em;
   margin-bottom: 0.25em;
   font-family: var(--heading-font-family);
-  font-weight: 600;
-  line-height: 1.25;
+  font-weight: 700;
+  line-height: 1.33;
   scroll-margin: 40px;
+  color: var(--color-anz-blue-dark);
 }
 
 h1 { font-size: var(--heading-font-size-xxl); }
@@ -181,16 +151,17 @@ button {
   max-width: 100%;
   margin: 12px 0;
   border: 2px solid transparent;
-  border-radius: 2.4em;
-  padding: 0.5em 1.2em;
+  border-radius: 3px;
+  padding: 10px 30px;
   font-family: var(--body-font-family);
   font-style: normal;
-  font-weight: 500;
-  line-height: 1.25;
+  font-weight: 700;
+  font-size: var(--body-font-size-m);
+  line-height: 1.47;
   text-align: center;
   text-decoration: none;
-  background-color: var(--link-color);
-  color: var(--background-color);
+  background-color: var(--color-anz-blue);
+  color: #fff;
   cursor: pointer;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -200,7 +171,7 @@ a.button:hover,
 a.button:focus,
 button:hover,
 button:focus {
-  background-color: var(--link-hover-color);
+  background-color: var(--color-anz-blue-hover);
   cursor: pointer;
 }
 
@@ -213,8 +184,8 @@ button:disabled:hover {
 a.button.secondary,
 button.secondary {
   background-color: unset;
-  border: 2px solid currentcolor;
-  color: var(--text-color);
+  border: 2px solid var(--color-anz-blue);
+  color: var(--color-anz-blue);
 }
 
 main img {
@@ -236,13 +207,13 @@ main img {
 
 /* sections */
 main > .section {
-  margin: 40px 0;
+  margin: 0;
 }
 
 main > .section > div {
-  max-width: 1200px;
+  max-width: 1164px;
   margin: auto;
-  padding: 0 24px;
+  padding: 40px 24px;
 }
 
 main > .section:first-of-type {
@@ -251,14 +222,34 @@ main > .section:first-of-type {
 
 @media (width >= 900px) {
   main > .section > div {
-    padding: 0 32px;
+    padding: 40px 32px;
   }
 }
 
-/* section metadata */
+/* section metadata styles */
+main .section.grey {
+  background-color: var(--color-bg-grey);
+}
+
+main .section.grey > div {
+  padding: 12px 24px;
+}
+
+main .section.light-blue {
+  background-color: var(--color-bg-light-blue);
+}
+
 main .section.light,
 main .section.highlight {
   background-color: var(--light-color);
-  margin: 0;
-  padding: 40px 0;
+}
+
+/* pill/badge styling */
+.pill {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 20px;
+  font-size: var(--body-font-size-xs);
+  font-weight: 700;
+  line-height: 1.4;
 }

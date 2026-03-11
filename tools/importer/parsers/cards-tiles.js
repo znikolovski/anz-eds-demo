@@ -29,6 +29,12 @@ export default function parse(element, { document }) {
   // Get all tile items
   const tiles = Array.from(element.querySelectorAll('li.inpage-nav__link'));
 
+  // Skip empty containers (page has duplicate .container--foureight)
+  if (tiles.length === 0) {
+    element.remove();
+    return;
+  }
+
   const cells = [];
 
   tiles.forEach((tile) => {

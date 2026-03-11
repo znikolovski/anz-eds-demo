@@ -119,7 +119,8 @@ const PAGE_TEMPLATE = {
     {
       id: 'section-9-need-help',
       name: 'Need Help',
-      selector: ['.container--eightfour:nth-of-type(2)', '.container--eightfour:last-of-type'],
+      selector: '.container--eightfour',
+      occurrence: 1,
       style: null,
       blocks: ['columns-promo'],
       defaultContent: [],

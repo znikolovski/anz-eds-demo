@@ -1,33 +1,58 @@
+/*
+ * Columns Quicklinks Block
+ * "Banking with ANZ" - 3-column grid of link groups
+ * Design: ANZ Homepage Figma - Banking with ANZ section
+ */
+
 .columns-quicklinks > div {
   display: flex;
   flex-direction: column;
-}
-
-.columns-quicklinks img {
-  width: 100%;
+  gap: 0;
 }
 
 .columns-quicklinks > div > div {
-  order: 1;
+  padding: 4px 0;
 }
 
-.columns-quicklinks > div > .columns-quicklinks-img-col {
-  order: 0;
+.columns-quicklinks > div > div p {
+  margin: 2px 0;
+  line-height: 1.8;
 }
 
-.columns-quicklinks > div > .columns-quicklinks-img-col img {
-  display: block;
+.columns-quicklinks > div > div a:any-link,
+.columns-quicklinks > div > div a.button:any-link {
+  color: var(--link-color);
+  font-size: var(--body-font-size-m);
+  text-decoration: none;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  display: inline;
+  font-weight: 400;
+  white-space: normal;
+  text-align: left;
 }
 
-@media (width >= 900px) {
+.columns-quicklinks > div > div a:hover {
+  color: var(--link-hover-color);
+  text-decoration: underline;
+}
+
+@media (width >= 600px) {
   .columns-quicklinks > div {
-    align-items: center;
-    flex-direction: unset;
-    gap: 24px;
+    flex-direction: row;
+    gap: 32px;
   }
 
   .columns-quicklinks > div > div {
     flex: 1;
-    order: unset;
+  }
+}
+
+@media (width >= 900px) {
+  .columns-quicklinks > div {
+    gap: 48px;
   }
 }

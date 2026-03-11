@@ -1,33 +1,113 @@
+/*
+ * Columns App Promo Block
+ * "ANZ Plus" - multi-column layout with pill, heading, content, and image
+ * Design: ANZ Homepage Figma - ANZ Plus section
+ */
+
 .columns-apppromo > div {
   display: flex;
   flex-direction: column;
+  gap: 24px;
 }
 
-.columns-apppromo img {
-  width: 100%;
+/* First column - pill badge + heading */
+.columns-apppromo > div > div:first-child > p:first-child {
+  display: inline-block;
+  background-color: var(--color-anz-blue-dark);
+  color: #fff;
+  padding: 4px 16px;
+  border-radius: 20px;
+  font-size: var(--body-font-size-xs);
+  font-weight: 700;
+  line-height: 1.4;
+  margin-top: 0;
+  margin-bottom: 8px;
 }
 
-.columns-apppromo > div > div {
-  order: 1;
+.columns-apppromo > div > div:first-child h2 {
+  font-size: var(--heading-font-size-xl);
+  margin-top: 8px;
 }
 
+/* Second column - content */
+.columns-apppromo > div > div:nth-child(2) h3 {
+  font-size: var(--heading-font-size-m);
+  color: var(--color-anz-blue-dark);
+  margin-top: 0;
+}
+
+.columns-apppromo > div > div:nth-child(2) p {
+  font-size: var(--body-font-size-m);
+  line-height: 1.47;
+  color: var(--text-color);
+}
+
+.columns-apppromo > div > div:nth-child(2) ul {
+  padding-left: 20px;
+  margin: 12px 0;
+}
+
+.columns-apppromo > div > div:nth-child(2) li {
+  font-size: var(--body-font-size-m);
+  line-height: 1.6;
+  color: var(--text-color);
+  margin-bottom: 4px;
+}
+
+.columns-apppromo > div > div:nth-child(2) a:any-link,
+.columns-apppromo > div > div:nth-child(2) a.button:any-link {
+  color: var(--link-color);
+  text-decoration: none;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  display: inline;
+  font-weight: 400;
+  white-space: normal;
+  text-align: left;
+}
+
+.columns-apppromo > div > div:nth-child(2) a:hover {
+  color: var(--link-hover-color);
+  text-decoration: underline;
+}
+
+/* CTA link with arrow */
+.columns-apppromo > div > div:nth-child(2) > p:last-child a {
+  font-weight: 700;
+}
+
+.columns-apppromo > div > div:nth-child(2) > p:last-child a::after {
+  content: ' \203A';
+  font-weight: 700;
+}
+
+/* Image column */
 .columns-apppromo > div > .columns-apppromo-img-col {
-  order: 0;
+  order: -1;
 }
 
 .columns-apppromo > div > .columns-apppromo-img-col img {
   display: block;
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
 }
 
 @media (width >= 900px) {
   .columns-apppromo > div {
-    align-items: center;
-    flex-direction: unset;
-    gap: 24px;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 40px;
   }
 
   .columns-apppromo > div > div {
     flex: 1;
+  }
+
+  .columns-apppromo > div > .columns-apppromo-img-col {
     order: unset;
   }
 }
